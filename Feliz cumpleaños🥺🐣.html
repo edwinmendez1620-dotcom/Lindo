@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Universo para mi Niña 🐣</title>
+<style>
+  body { margin: 0; background: #ffc0cb; font-family: 'Arial', sans-serif; overflow: hidden; color: #fff; }
+  
+  .screen { 
+    display: none; height: 100vh; width: 100vw; flex-direction: column; 
+    justify-content: center; align-items: center; position: absolute; 
+    top: 0; left: 0; text-align: center; padding: 20px; box-sizing: border-box;
+  }
+  .active { display: flex; }
+
+  button {
+    margin-top: 25px; padding: 12px 25px; font-size: 18px; border-radius: 20px; border: none;
+    background: #ff69b4; color: white; cursor: pointer; z-index: 1000;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  }
+
+  /* --- PANTALLA 1: NUEVO PASTEL --- */
+  .cake-container { position: relative; width: 200px; height: 150px; display: flex; justify-content: center; align-items: flex-end; margin-bottom: 20px; }
+  
+  .cake-body { 
+    width: 150px; height: 60px; background: #8B4513; border-radius: 10px 10px 5px 5px; 
+    position: relative; opacity: 0; transform: translateY(-200px);
+    box-shadow: inset 0 -5px 0 rgba(0,0,0,0.2);
+  }
+
+  .frosting {
+    position: absolute; top: 0; left: 0; width: 100%; height: 20px;
+    background: #fff; border-radius: 10px 10px 0 0;
+  }
+
+  .drip {
+    position: absolute; top: 15px; width: 15px; height: 20px;
+    background: #fff; border-radius: 0 0 10px 10px;
+  }
+  .drip1 { left: 10px; height: 25px; }
+  .drip2 { left: 40px; height: 15px; }
+  .drip3 { left: 80px; height: 30px; }
+  .drip4 { left: 120px; height: 18px; }
+
+  .candle {
+    width: 10px; height: 45px; background: #fff; border-left: 3px solid #eee;
+    position: absolute; top: -45px; left: 50%; transform: translateX(-50%);
+    border-radius: 2px;
+  }
+
+  .flame {
+    width: 12px; height: 18px; background: #FFD700; border-radius: 50% 50% 20% 20%;
+    position: absolute; top: -22px; left: 50%; transform: translateX(-50%);
+    box-shadow: 0 0 10px #FFD700; animation: flicker 0.3s infinite alternate;
+  }
+
+  @keyframes flicker { 0% { transform: translateX(-50%) scale(1); opacity: 0.8; } 100% { transform: translateX(-50%) scale(1.1); opacity: 1; } }
+  @keyframes dropCake { to { transform: translateY(0); opacity: 1; } }
+
+  /* --- PANTALLA 2: MENSAJE LARGO --- */
+  #screen2 { background: #ff85c1; }
+  .message-box {
+    background: rgba(255, 255, 255, 0.25);
+    padding: 25px; border-radius: 25px; max-width: 85%; line-height: 1.7;
+    font-size: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.3);
+  }
+
+  /* --- PANTALLA 3: UNIVERSO 3D --- */
+  #screen3 { background: radial-gradient(circle at center, #1a0800 0%, #000 85%); perspective: 1500px; touch-action: none; }
+  .titulo-universo { position: absolute; top: 40px; font-size: 24px; font-weight: bold; color: #ffb6c1; text-shadow: 0 0 15px #ff69b4; z-index: 100; }
+  #universe-hub { position: relative; width: 0; height: 0; transform-style: preserve-3d; }
+  .blackhole-system { position: absolute; transform-style: preserve-3d; transform: translate(-50%, -50%); }
+  .core { width: 70px; height: 70px; background: #000; border-radius: 50%; box-shadow: 0 0 30px #000, 0 0 60px #ff4500, 0 0 100px #ff8c00; }
+  .accretion-disk { position: absolute; width: 180px; height: 180px; top: 50%; left: 50%; margin-left: -90px; margin-top: -90px; border: 3px solid rgba(255, 140, 0, 0.3); border-radius: 50%; transform: rotateX(75deg); box-shadow: 0 0 20px #ff4500; }
+  .floating-word { position: absolute; font-weight: bold; white-space: nowrap; pointer-events: none; text-shadow: 0 0 8px #000; transform-style: preserve-3d; }
+</style>
+</head>
+<body>
+
+<div class="screen active" id="screen1">
+  <div class="cake-container">
+    <div class="cake-body" style="animation: dropCake 0.8s 0.3s forwards;">
+      <div class="frosting">
+        <div class="drip drip1"></div><div class="drip drip2"></div>
+        <div class="drip drip3"></div><div class="drip drip4"></div>
+      </div>
+      <div class="candle">
+        <div class="flame"></div>
+      </div>
+    </div>
+  </div>
+  <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" width="100">
+  <h2 style="font-family: 'Brush Script MT', cursive; font-size: 35px; color: #c2185b; text-shadow: 2px 2px 5px rgba(255,255,255,0.7);">Happy Birthday Laura 🐣</h2>
+  <button onclick="nextScreen()">Siguiente</button>
+</div>
+
+<div class="screen" id="screen2">
+  <img src="https://media.giphy.com/media/mlvseq9yvZhba/giphy.gif" width="120" style="margin-bottom:15px;">
+  <div class="message-box">
+    <b>Feliz cumpleaños, mi niña hermosa 🐣🥺✨</b><br><br>
+    Hoy es un día para celebrar la suerte que tengo de conocerte. Eres una persona con un corazón gigante, llena de una ternura que ilumina todo a su paso. <br><br>
+    Espero que hoy sonrías tanto que te duelan las mejillas, que recibas todo el amor que das al mundo y que nunca olvides lo especial y valiosa que eres. Gracias por ser tú, tan única y maravillosa por dentro y por fuera. 💖🎉
+  </div>
+  <button onclick="nextScreen()">Ver tu Universo</button>
+</div>
+
+<div class="screen" id="screen3">
+  <div class="titulo-universo">El universo de mi niña 🥺🐣</div>
+  <div id="universe-hub">
+    <div class="blackhole-system">
+      <div class="core"></div>
+      <div class="accretion-disk"></div>
+    </div>
+  </div>
+  <div style="position:absolute; bottom:20px; opacity:0.5; font-size:12px;">Mueve la pantalla para explorar</div>
+</div>
+
+<script>
+  let currentScreen = 1;
+  let rotX = -15; let rotY = 0;
+
+  function nextScreen() {
+    document.getElementById(`screen${currentScreen}`).classList.remove('active');
+    currentScreen++;
+    document.getElementById(`screen${currentScreen}`).classList.add('active');
+    if(currentScreen === 3) initGalaxy();
+  }
+
+  function initGalaxy() {
+    const words = ["Mi amor", "Mi fortuna", "Ternura", "Recuerdos", "Mi universo", "Siempre tú", "Mi cielo", "Magia", "Mi reflejo", "Pasión", "Te amo", "Mi calma", "Inspiración", "Gracias", "Brillas", "Dulzura", "Alegría", "Mi sol", "Mi mundo", "Mi estrella", "Hermosa", "Princesa", "Mi vida", "Eres arte", "Mi paz", "Te adoro", "Perfecta", "Única", "Adorable", "Mi niña", "Cielo mío", "Mi luz", "Tesoro", "Mi sueño", "Radiante", "Divertida", "Especial", "Maravillosa", "Valiosa", "Mi todo"];
+    const colors = ["#ffffff", "#ffb6c1", "#87ceeb", "#ffffa1", "#98fb98", "#ffa07a", "#e6e6fa"];
+    const hub = document.getElementById("universe-hub");
+
+    words.forEach((w, i) => {
+      const wordEl = document.createElement('div');
+      wordEl.className = 'floating-word';
+      wordEl.textContent = w;
+      wordEl.style.color = colors[i % colors.length];
+
+      const orbitRadius = 130 + (Math.random() * 300);
+      const orbitSpeed = 0.4 + Math.random() * 0.8;
+      let angle = Math.random() * 360;
+      const yOffset = (Math.random() - 0.5) * 450;
+
+      function animate() {
+        angle += (orbitSpeed / 8);
+        const rad = angle * (Math.PI / 180);
+        const x = Math.cos(rad) * orbitRadius;
+        const z = Math.sin(rad) * orbitRadius;
+        wordEl.style.transform = `translate3d(${x}px, ${yOffset}px, ${z}px) rotateY(${-rotY}deg) rotateX(${-rotX}deg)`;
+        requestAnimationFrame(animate);
+      }
+      hub.appendChild(wordEl);
+      animate();
+    });
+
+    let isDragging = false;
+    let lastX, lastY;
+    const start = (e) => { isDragging = true; lastX = e.touches ? e.touches[0].clientX : e.clientX; lastY = e.touches ? e.touches[0].clientY : e.clientY; };
+    const move = (e) => {
+      if (!isDragging) return;
+      const x = e.touches ? e.touches[0].clientX : e.clientX;
+      const y = e.touches ? e.touches[0].clientY : e.clientY;
+      rotY += (x - lastX) * 0.4;
+      rotX -= (y - lastY) * 0.4;
+      rotX = Math.max(-60, Math.min(60, rotX));
+      hub.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+      lastX = x; lastY = y;
+    };
+    window.addEventListener('mousedown', start); window.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', () => isDragging = false);
+    window.addEventListener('touchstart', start); window.addEventListener('touchmove', move);
+    window.addEventListener('touchend', () => isDragging = false);
+  }
+</script>
+</body>
+</html>
